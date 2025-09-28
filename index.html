@@ -25,9 +25,12 @@
     </title>
   </head>
   <body>
+    <!-- Skip navigation link for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
     <nav
       class="navbar navbar-expand-lg navbar-theme rounded sticky-top"
-      aria-label="Twelfth navbar example"
+      aria-label="Main navigation"
     >
       <div class="container-fluid">
         <div class="navbar-collapse justify-content-center d-flex">
@@ -84,7 +87,7 @@
         </div>
       </div>
     </nav>
-    <div class="app-container">
+    <div class="app-container" id="main-content" role="main">
       <section class="container py-4 my-0 text-center hero-section">
         <h1 class="display-4 fw-semibold text-body-emphasis hero-title mb-3">
           Development of predictive model for predicting postoperative BMI and
@@ -94,205 +97,325 @@
           Surgery for Obesity and Related Diseases 20 (2024) 1234–1243
         </p> -->
 
-        <p class="mb-1">
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland"
-            >Vincent Ochs</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
-            >Lars Kollmann</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
-            >Ilan Rosenblum</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland; Johannes Kepler University Linz, Medical Faculty, Linz, Austria"
-            >Adisa Poljo</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland;Institute for Medical Informatics, University of Applied Sciences of Northwestern Switzerland, Muttenz, Switzerland"
-            >Andreas Heule</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, Cantonal Hospital Glarus, Glarus, Switzerland"
-            >Bassey Enodien</span
-          >,<br />
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
-            >Maryna Chumakova-Orin</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
-            >Eric J. DeMaria</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="University Institute of Internal Medicine, Cantonal Hospital Baselland, Liestal, Switzerland"
-            >Emanuel Burri</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
-            >Jasmin Zeindler</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
-            >Reinhard Stoll</span
-          >,<br />
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
-            >Otto Kollmar</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
-            >Robert Rosenberg</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, Cantonal Hospital Thurgau, Frauenfeld, Switzerland"
-            >Pascal Probst</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, Cantonal Hospital Thurgau, Frauenfeld, Switzerland"
-            >Markus K. Muller</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland; Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
-            >Joël L. Lavanchy</span
-          >,<br />
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
-            >Stephanie Taha-Mehlitz</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
-            >Beat P. Müller</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, Kantonspital Baden, Baden, Switzerland"
-            >Daniel M. Frey</span
-          >,
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
-            >Piotr Kalinwoski</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
-            >Marta Przybysz</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
-            >Mateusz Bartkowiak</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General Surgery, Marmara University Faculty of Medicine, Istanbul, Turkey"
-            >Muhammed Said Dalkilic</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General Surgery, Marmara University Faculty of Medicine, Istanbul, Turkey"
-            >Abdullah Sisik</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="iNOVA4Health, NOVA Medical School, Faculty of Medical Sciences, NOVA University of Lisbon, Lisbon, Portugal"
-            >Rodrigo Otavio Carvalho De Oliveria</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="iNOVA4Health, NOVA Medical School, Faculty of Medical Sciences, NOVA University of Lisbon, Lisbon, Portugal"
-            >Fatima Martins</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, Faculty of Medicine and Health, Örebro University, Örebro; Sweden"
-            >Erik Stenberg</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery and Department of Clinical and Experimental Medicine, Linköping University, Norrköping, Sweden"
-            >Ellen Andersson</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery and Department of Clinical and Experimental Medicine, Linköping University, Norrköping, Sweden"
-            >Torsten Olbers</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
-            >Sven Flemming</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
-            >Florian Seyfried</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria"
-            >Florian Ponholzer</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria"
-            >Annemarie Weissenbacher</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria."
-            >Dietmar Öfner</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, University Medical Center Mannheim, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany"
-            >Johanna Betzler</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Surgery, University Medical Center Mannheim, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany"
-            >Mirko Otto</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department Clinical research, University of Basel, Basel, Switzerland"
-            >Ralph Peterli</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland"
-            >Philippe C. Cattin</span
-          >
-          <span
-            data-bs-toggle="tooltip"
-            data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland;
+        <div class="authors-section" role="region" aria-labelledby="authors-heading">
+          <h2 id="authors-heading" class="visually-hidden">Research Authors</h2>
+          <p class="mb-1" aria-label="List of research authors with their institutional affiliations">
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="vincent-ochs-affiliation"
+              >Vincent Ochs</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="lars-kollmann-affiliation"
+              >Lars Kollmann</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="ilan-rosenblum-affiliation"
+              >Ilan Rosenblum</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland; Johannes Kepler University Linz, Medical Faculty, Linz, Austria"
+              role="button"
+              tabindex="0"
+              aria-describedby="adisa-poljo-affiliation"
+              >Adisa Poljo</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland;Institute for Medical Informatics, University of Applied Sciences of Northwestern Switzerland, Muttenz, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="andreas-heule-affiliation"
+              >Andreas Heule</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Cantonal Hospital Glarus, Glarus, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="bassey-enodien-affiliation"
+              >Bassey Enodien</span
+            >,<br />
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
+              role="button"
+              tabindex="0"
+              aria-describedby="maryna-chumakova-affiliation"
+              >Maryna Chumakova-Orin</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
+              role="button"
+              tabindex="0"
+              aria-describedby="eric-demaria-affiliation"
+              >Eric J. DeMaria</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="University Institute of Internal Medicine, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="emanuel-burri-affiliation"
+              >Emanuel Burri</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="jasmin-zeindler-affiliation"
+              >Jasmin Zeindler</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="reinhard-stoll-affiliation"
+              >Reinhard Stoll</span
+            >,<br />
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="otto-kollmar-affiliation"
+              >Otto Kollmar</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral Surgery, Cantonal Hospital Baselland, Liestal, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="robert-rosenberg-affiliation"
+              >Robert Rosenberg</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Cantonal Hospital Thurgau, Frauenfeld, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="pascal-probst-affiliation"
+              >Pascal Probst</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Cantonal Hospital Thurgau, Frauenfeld, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="markus-muller-affiliation"
+              >Markus K. Muller</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland; Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="joel-lavanchy-affiliation"
+              >Joël L. Lavanchy</span
+            >,<br />
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="stephanie-taha-affiliation"
+              >Stephanie Taha-Mehlitz</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Clarunis, Department of Visceral Surgery, University Center for Gastrointestinal and Liver Diseases, St. Clara Hospital and University Hospital, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="beat-muller-affiliation"
+              >Beat P. Müller</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Kantonspital Baden, Baden, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="daniel-frey-affiliation"
+              >Daniel M. Frey</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
+              role="button"
+              tabindex="0"
+              aria-describedby="piotr-kalinwoski-affiliation"
+              >Piotr Kalinwoski</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
+              role="button"
+              tabindex="0"
+              aria-describedby="marta-przybysz-affiliation"
+              >Marta Przybysz</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Transplant and Liver Surgery, Medical University of Warsaw, Poland"
+              role="button"
+              tabindex="0"
+              aria-describedby="mateusz-bartkowiak-affiliation"
+              >Mateusz Bartkowiak</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General Surgery, Marmara University Faculty of Medicine, Istanbul, Turkey"
+              role="button"
+              tabindex="0"
+              aria-describedby="muhammed-dalkilic-affiliation"
+              >Muhammed Said Dalkilic</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General Surgery, Marmara University Faculty of Medicine, Istanbul, Turkey"
+              role="button"
+              tabindex="0"
+              aria-describedby="abdullah-sisik-affiliation"
+              >Abdullah Sisik</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="iNOVA4Health, NOVA Medical School, Faculty of Medical Sciences, NOVA University of Lisbon, Lisbon, Portugal"
+              role="button"
+              tabindex="0"
+              aria-describedby="rodrigo-oliveira-affiliation"
+              >Rodrigo Otavio Carvalho De Oliveria</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="iNOVA4Health, NOVA Medical School, Faculty of Medical Sciences, NOVA University of Lisbon, Lisbon, Portugal"
+              role="button"
+              tabindex="0"
+              aria-describedby="fatima-martins-affiliation"
+              >Fatima Martins</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, Faculty of Medicine and Health, Örebro University, Örebro; Sweden"
+              role="button"
+              tabindex="0"
+              aria-describedby="erik-stenberg-affiliation"
+              >Erik Stenberg</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery and Department of Clinical and Experimental Medicine, Linköping University, Norrköping, Sweden"
+              role="button"
+              tabindex="0"
+              aria-describedby="ellen-andersson-affiliation"
+              >Ellen Andersson</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery and Department of Clinical and Experimental Medicine, Linköping University, Norrköping, Sweden"
+              role="button"
+              tabindex="0"
+              aria-describedby="torsten-olbers-affiliation"
+              >Torsten Olbers</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="sven-flemming-affiliation"
+              >Sven Flemming</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="florian-seyfried-affiliation"
+              >Florian Seyfried</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria"
+              role="button"
+              tabindex="0"
+              aria-describedby="florian-ponholzer-affiliation"
+              >Florian Ponholzer</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria"
+              role="button"
+              tabindex="0"
+              aria-describedby="annemarie-weissenbacher-affiliation"
+              >Annemarie Weissenbacher</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Visceral, Transplant and Thoracic Surgery, Center of Operative Medicine, Medical University of Innsbruck, Innsbruck, Austria."
+              role="button"
+              tabindex="0"
+              aria-describedby="dietmar-ofner-affiliation"
+              >Dietmar Öfner</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, University Medical Center Mannheim, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="johanna-betzler-affiliation"
+              >Johanna Betzler</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Surgery, University Medical Center Mannheim, Medical Faculty Mannheim, Heidelberg University, Mannheim, Germany"
+              role="button"
+              tabindex="0"
+              aria-describedby="mirko-otto-affiliation"
+              >Mirko Otto</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department Clinical research, University of Basel, Basel, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="ralph-peterli-affiliation"
+              >Ralph Peterli</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland"
+              role="button"
+              tabindex="0"
+              aria-describedby="philippe-cattin-affiliation"
+              >Philippe C. Cattin</span
+            >,
+            <span
+              data-bs-toggle="tooltip"
+              data-bs-title="Department of Biomedical Engineering, Faculty of Medicine, University of Basel, Allschwil, Switzerland;
             Department of General, Visceral, Transplantation, Vascular, and Pediatric Surgery, University Hospital Wuerzburg, Wuerzburg, Germany; 
             Department of Surgery, East Carolina University, Brody School of Medicine, Greenville, NC, USA"
-            >Anas Taha</span
-          >
-        </p>
+              role="button"
+              tabindex="0"
+              aria-describedby="anas-taha-affiliation"
+              >Anas Taha</span
+            >
+          </p>
+        </div>
 
         <p class="mb-1">
           <span class="affiliation">
