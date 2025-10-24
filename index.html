@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#2c3e50" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -11,14 +14,269 @@
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      onerror="this.href='./assets/fonts/fontawesome-free-7.0.1-web/css/all.min.css'"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
+      onerror="this.onerror=null; this.href='data:text/css,body{font-family:Arial,sans-serif}'"
     />
     <link rel="stylesheet" href="./assets/css/style.css" />
+    <style>
+      /* Academic Compact Design - Browser Compatible */
+      /* CSS Custom Properties with fallbacks for older browsers */
+      :root {
+        --academic-primary: #2c3e50;
+        --academic-secondary: #34495e;
+        --academic-accent: #3498db;
+        --academic-text: #2c3e50;
+        --academic-light: #ecf0f1;
+        --academic-border: #bdc3c7;
+      }
+      
+      /* Fallback colors for browsers that don't support CSS custom properties */
+      .academic-primary { color: #2c3e50; }
+      .academic-secondary { color: #34495e; }
+      .academic-accent { color: #3498db; }
+      .academic-light { background-color: #ecf0f1; }
+      .academic-border { border-color: #bdc3c7; }
+      
+      /* Compact Spacing */
+      .container {
+        max-width: 1200px;
+      }
+      
+      .py-5 { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+      .py-4 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+      .py-3 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+      .mb-5 { margin-bottom: 2rem !important; }
+      .mb-4 { margin-bottom: 1.5rem !important; }
+      .mb-3 { margin-bottom: 1rem !important; }
+      
+      /* Academic Typography with fallback fonts */
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      }
+      
+      .hero-title {
+        font-size: 1.8rem !important;
+        font-weight: 600;
+        color: #2c3e50; /* Fallback for var(--academic-primary) */
+        color: var(--academic-primary);
+        line-height: 1.3;
+      }
+      
+      .h3 { font-size: 1.4rem !important; font-weight: 600; }
+      .h4 { font-size: 1.2rem !important; font-weight: 600; }
+      .h5 { font-size: 1.1rem !important; font-weight: 600; }
+      .h6 { font-size: 1rem !important; font-weight: 600; }
+      
+      .lead { font-size: 1rem; font-weight: 400; }
+      .lh-lg { line-height: 1.5 !important; }
+      
+      /* Academic Colors with fallbacks */
+      .text-primary { color: #2c3e50 !important; }
+      .text-secondary { color: #34495e !important; }
+      .text-muted { color: #6c757d !important; }
+      
+      /* Compact Cards with fallbacks */
+      .card, .abstract-card, .concept-card, .metric-card, .figure-card, .impact-card {
+        border: 1px solid #bdc3c7; /* Fallback for var(--academic-border) */
+        border: 1px solid var(--academic-border);
+        border-radius: 4px;
+        box-shadow: none;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #fff;
+      }
+      
+      .card:hover, .abstract-card:hover, .concept-card:hover, .metric-card:hover, .figure-card:hover, .impact-card:hover {
+        transform: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      
+      /* Academic Buttons with fallbacks */
+      .btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        font-weight: 500;
+        transition: none;
+      }
+      
+      .btn:hover {
+        transform: none;
+      }
+      
+      .btn-primary {
+        background-color: #2c3e50; /* Fallback for var(--academic-primary) */
+        background-color: var(--academic-primary);
+        border-color: #2c3e50; /* Fallback for var(--academic-primary) */
+        border-color: var(--academic-primary);
+      }
+      
+      .btn-primary:hover {
+        background-color: #34495e; /* Fallback for var(--academic-secondary) */
+        background-color: var(--academic-secondary);
+        border-color: #34495e; /* Fallback for var(--academic-secondary) */
+        border-color: var(--academic-secondary);
+      }
+      
+      /* Academic Badges */
+      .badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 3px;
+        font-weight: 500;
+      }
+      
+      .bg-primary-subtle { background-color: #e8f4fd !important; }
+      .bg-success-subtle { background-color: #d1e7dd !important; }
+      .bg-warning-subtle { background-color: #fff3cd !important; }
+      .bg-info-subtle { background-color: #d1ecf1 !important; }
+      .bg-danger-subtle { background-color: #f8d7da !important; }
+      
+      /* Compact Sections with fallbacks */
+      .section-academic {
+        background-color: #f8f9fa;
+        border-top: 1px solid #bdc3c7; /* Fallback for var(--academic-border) */
+        border-top: 1px solid var(--academic-border);
+        border-bottom: 1px solid #bdc3c7; /* Fallback for var(--academic-border) */
+        border-bottom: 1px solid var(--academic-border);
+      }
+      
+      .section-academic-alt {
+        background-color: #fff;
+      }
+      
+      /* Academic Tables and Lists with fallbacks */
+      .abstract-section {
+        border-left: 3px solid #3498db; /* Fallback for var(--academic-accent) */
+        border-left: 3px solid var(--academic-accent);
+        padding-left: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      
+      .abstract-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #2c3e50; /* Fallback for var(--academic-primary) */
+        color: var(--academic-primary);
+      }
+      
+      /* Compact Navigation with fallbacks */
+      .navbar {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #bdc3c7; /* Fallback for var(--academic-border) */
+        border-bottom: 1px solid var(--academic-border);
+      }
+      
+      /* Academic Footer with fallbacks */
+      .footer {
+        background-color: #ecf0f1; /* Fallback for var(--academic-light) */
+        background-color: var(--academic-light);
+        border-top: 1px solid #bdc3c7; /* Fallback for var(--academic-border) */
+        border-top: 1px solid var(--academic-border);
+        padding: 1rem 0;
+        font-size: 0.9rem;
+        color: #34495e; /* Fallback for var(--academic-secondary) */
+        color: var(--academic-secondary);
+      }
+      
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        .hero-title { font-size: 1.5rem !important; }
+        .h3 { font-size: 1.2rem !important; }
+        .h4 { font-size: 1.1rem !important; }
+        .py-5 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+        .py-4 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+      }
+      
+      /* Fallbacks for browsers without flexbox support */
+      .no-flexbox .d-flex {
+        display: block !important;
+      }
+      
+      .no-flexbox .flex-wrap {
+        display: block !important;
+      }
+      
+      .no-flexbox .justify-content-center {
+        text-align: center !important;
+      }
+      
+      .no-flexbox .align-items-center {
+        vertical-align: middle !important;
+      }
+      
+      .no-flexbox .flex-row {
+        display: block !important;
+      }
+      
+      .no-flexbox .flex-row > * {
+        display: inline-block !important;
+        margin-right: 10px !important;
+      }
+      
+      /* Fallbacks for browsers without CSS custom properties */
+      .no-css-vars .text-primary {
+        color: #2c3e50 !important;
+      }
+      
+      .no-css-vars .text-secondary {
+        color: #34495e !important;
+      }
+      
+      .no-css-vars .btn-primary {
+        background-color: #2c3e50 !important;
+        border-color: #2c3e50 !important;
+      }
+      
+      .no-css-vars .btn-primary:hover {
+        background-color: #34495e !important;
+        border-color: #34495e !important;
+      }
+      
+      .no-css-vars .card,
+      .no-css-vars .abstract-card,
+      .no-css-vars .concept-card,
+      .no-css-vars .metric-card,
+      .no-css-vars .figure-card,
+      .no-css-vars .impact-card {
+        border: 1px solid #bdc3c7 !important;
+      }
+      
+      .no-css-vars .abstract-section {
+        border-left: 3px solid #3498db !important;
+      }
+      
+      .no-css-vars .navbar {
+        border-bottom: 1px solid #bdc3c7 !important;
+      }
+      
+      .no-css-vars .footer {
+        background-color: #ecf0f1 !important;
+        border-top: 1px solid #bdc3c7 !important;
+        color: #34495e !important;
+      }
+      
+      .no-css-vars .section-academic {
+        border-top: 1px solid #bdc3c7 !important;
+        border-bottom: 1px solid #bdc3c7 !important;
+      }
+      
+      .no-css-vars .hero-title {
+        color: #2c3e50 !important;
+      }
+      
+      .no-css-vars .abstract-label {
+        color: #2c3e50 !important;
+      }
+    </style>
     <title>
       Development of predictive model for predicting postoperative BMI and
       optimize bariatric surgery: a single center pilot study
@@ -27,7 +285,7 @@
   <body>
     <!-- Skip navigation link for screen readers -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    
+
     <nav
       class="navbar navbar-expand-lg navbar-theme rounded sticky-top"
       aria-label="Main navigation"
@@ -88,8 +346,8 @@
       </div>
     </nav>
     <div class="app-container" id="main-content" role="main">
-      <section class="container py-4 my-0 text-center hero-section">
-        <h1 class="display-4 fw-semibold text-body-emphasis hero-title mb-3">
+      <section class="container py-3 my-0 text-center hero-section">
+        <h1 class="hero-title mb-3">
           Development of predictive model for predicting postoperative BMI and
           optimize bariatric surgery: a single center pilot study
         </h1>
@@ -417,29 +675,27 @@
           </p>
         </div>
 
-        <p class="mb-1">
-          <span class="affiliation">
-            <i class="fa-solid fa-building-columns"></i>
+        <div class="publication-header text-center mb-3">
+          <div class="institution-badge mb-2">
+            <span class="badge bg-primary-subtle text-primary px-2 py-1 rounded-pill" style="font-size: 1.15em;">
+              <i class="fas fa-university me-1"></i>
             University of Basel, Department of Biomedical Engineering
           </span>
-        </p>
-        <p class="text-secondary small mb-3">
-          <i class="fa-regular fa-calendar-check me-1"></i>
-          Received: 12 January 2024; Accepted: 30 June 2024
-        </p>
+          </div>
+          <div class="publication-timeline">
+            <p class="text-muted mb-0 small">
+              <i class="fas fa-calendar-alt me-1 text-primary"></i>
+              <span class="timeline-text">Received: 12 January 2024</span>
+              <span class="mx-2 text-muted">•</span>
+              <span class="timeline-text">Accepted: 30 June 2024</span>
+            </p>
+          </div>
+        </div>
 
         <div class="d-flex flex-wrap justify-content-center pill-row pb-2">
-          <a href="#" class="btn btn-light btn-icon border border-1">
-            <i class="fa-solid fa-file-lines"></i>
-            Paper
-          </a>
-          <a href="#" class="btn btn-light btn-icon border border-1">
-            <i class="fa-brands fa-researchgate"></i>
-            arXiv
-          </a>
-          <a href="#" class="btn btn-light btn-icon border border-1">
-            <i class="fa-brands fa-github"></i>
-            Code
+          <a href="https://diabetesmellitus.streamlit.app/" target="_blank" class="btn btn-light btn-icon border border-1">
+            <i class="fas fa-rocket"></i>
+            Web Application
           </a>
           <a href="#" class="btn btn-light btn-icon border border-1">
             <i class="fa-solid fa-cubes"></i>
@@ -452,61 +708,60 @@
         </div>
       </section>
 
-      <section class="bg-abstract py-4 section-academic">
+      <section class="py-3 section-academic">
         <div class="container">
-          <h2 class="h4 text-center mb-4 abstract-title">Abstract</h2>
+          <h2 class="h4 text-center mb-3">Abstract</h2>
           <div class="col-lg-10 mx-auto">
             <div class="abstract-card">
               <div class="abstract-text">
-                <p>
-                  <span class="abstract-label">Background:</span>
-                  Metabolic bariatric surgery (MBS) is currently the most
+                <p class="lh-lg">
+                  <span class="abstract-label fw-bold">Background:</span>
+                  <strong class="text-dark">Metabolic bariatric surgery (MBS)</strong> is currently the most
                   efficient treatment option for obesity and associated
-                  comorbidities, including Type 2 diabetes mellitus (T2D).
+                  comorbidities, including <em>Type 2 diabetes mellitus (T2D)</em>.
                   However, predicting long-term outcomes such as postoperative
-                  Body Mass Index (BMI) trajectories and T2D remission remain
-                  challenging. Thus, predictive outcome models are essential for
+                  <strong>Body Mass Index (BMI) trajectories</strong> and <strong>T2D remission</strong> remain
+                  challenging. Thus, <span class="text-primary fw-semibold">predictive outcome models</span> are essential for
                   guiding clinical decisions and personalizing follow-up care.
                 </p>
-                <p>
-                  <span class="abstract-label">Methods:</span>
-                  This multicenter retrospective study included 9652 adult
-                  patients who underwent bariatric surgery between 2012 and 2023
-                  in eleven centers in Europe. A two-stage machine learning
-                  framework was developed. The first stage used ensemble-based
-                  regression models (XGBoost, Random Forest, HistGradient
-                  Boosting, Multilayer Perceptron) to predict postoperative BMI
-                  at eight intervals up to 5 years. The second stage classified
-                  T2D remission using preoperative data and predicted BMI
+                <p class="lh-lg">
+                  <span class="abstract-label fw-bold">Methods:</span>
+                  This <strong class="text-success">multicenter retrospective study</strong> included <span class="badge bg-light text-dark">9,652 adult patients</span>
+                  who underwent bariatric surgery between <strong>2012 and 2023</strong>
+                  in <em>eleven centers across Europe</em>. A <span class="text-primary fw-semibold">two-stage machine learning framework</span> was developed. 
+                  The first stage used <strong>ensemble-based regression models</strong> 
+                  <span class="text-info">(XGBoost, Random Forest, HistGradient Boosting, Multilayer Perceptron)</span> 
+                  to predict postoperative BMI at eight intervals up to 5 years. 
+                  The second stage classified <strong>T2D remission</strong> using preoperative data and predicted BMI
                   trajectories with the same algorithms. Data preprocessing
                   included iterative imputation, SMOTETomek resampling,
                   polynomial feature expansion, normalization, and one-hot
-                  encoding. Model performance was evaluated using 10-Fold Cross
-                  Validation. A webbased application was developed to deliver
+                  encoding. Model performance was evaluated using <strong>10-Fold Cross Validation</strong>. 
+                  A <span class="text-warning fw-semibold">web-based application</span> was developed to deliver
                   individually accessible predictions.
                 </p>
-                <p>
-                  <span class="abstract-label">Findings:</span>
-                  The regression model achieved a root mean squared error (RMSE)
-                  of 2·93 kg/m2 and median absolute deviation (MAD) of 1·99
-                  kg/m2 at 1 year, and 3·60 kg/m2 and 1·98 kg/m2, respectively,
-                  at 5 years. The T2D classification model reached a macro
-                  averaged F1 score of 0·92, with 5-year precision and recall of
-                  0·93 and 0·88. Inclusion of dynamic BMI predictions
+                <p class="lh-lg">
+                  <span class="abstract-label fw-bold">Findings:</span>
+                  The <strong class="text-primary">regression model</strong> achieved a <span class="badge bg-success-subtle text-success">root mean squared error (RMSE) of 2.93 kg/m²</span>
+                  and <span class="badge bg-info-subtle text-info">median absolute deviation (MAD) of 1.99 kg/m²</span>
+                  at <strong>1 year</strong>, and <span class="badge bg-warning-subtle text-warning">3.60 kg/m² and 1.98 kg/m²</span>, respectively,
+                  at <strong>5 years</strong>. The <strong class="text-success">T2D classification model</strong> reached a 
+                  <span class="badge bg-primary-subtle text-primary">macro averaged F1 score of 0.92</span>, 
+                  with <strong>5-year precision and recall</strong> of <span class="text-success fw-semibold">0.93 and 0.88</span>. 
+                  Inclusion of <em>dynamic BMI predictions</em>
                   significantly improved classification performance over
-                  baseline-only models. Model performance was consistent across
-                  sites and surgical subtypes.
+                  baseline-only models. Model performance was <strong>consistent across sites and surgical subtypes</strong>.
                 </p>
-                <p>
-                  <span class="abstract-label">Interpretation:</span>
-                  This study demonstrates that integrating dynamic BMI
-                  trajectories with preoperative data enhances prediction of
-                  long-term metabolic outcomes after MBS. The model supports
-                  personalized clinical decision-making. A web application was
-                  constructed to enable real-time, patient-specific risk
-                  assessment. These findings highlight the potential of machine
-                  learning to improve postoperative care and long-term outcomes
-                  in obesity treatment.
+                <p class="lh-lg">
+                  <span class="abstract-label fw-bold">Interpretation:</span>
+                  This study demonstrates that <strong class="text-primary">integrating dynamic BMI trajectories</strong> 
+                  with preoperative data enhances prediction of
+                  <em>long-term metabolic outcomes after MBS</em>. The model supports
+                  <span class="text-success fw-semibold">personalized clinical decision-making</span>. 
+                  A <strong class="text-warning">web application</strong> was constructed to enable 
+                  <span class="badge bg-info-subtle text-info">real-time, patient-specific risk assessment</span>. 
+                  These findings highlight the potential of <strong class="text-primary">artificial intelligence</strong> 
+                  to improve postoperative care and long-term outcomes in <em>obesity treatment</em>.
                 </p>
               </div>
             </div>
@@ -514,36 +769,35 @@
         </div>
       </section>
 
-      <section
-        class="bg-academic-soft py-4 section-academic-alt concept-section"
-      >
+      <section class="py-3 section-academic-alt concept-section">
         <div class="container">
           <h2 class="h4 text-center mb-3">General Concept</h2>
           <div class="col-lg-10 mx-auto concept-text">
-            <p>
-              The global prevalence of obesity has surged dramatically over the
-              past decades, becoming a significant public health concern1,2.
-              Obesity is a multifactorial chronic disease associated with
-              multiple comorbidities that lead to decreased life expectancy3.
-              Bariatric surgery has emerged as the most effective intervention
-              for achieving substantial and sustainable weight loss while
+            <p class="lh-lg fw-medium">
+              The <strong class="text-danger">global prevalence of obesity</strong> has surged dramatically over the
+              past decades, becoming a <span class="badge bg-warning-subtle text-warning">significant public health concern</span>.
+              Obesity is a <em>multifactorial chronic disease</em> associated with
+              multiple comorbidities that lead to <strong class="text-danger">decreased life expectancy</strong>.
+              <strong class="text-success">Bariatric surgery</strong> has emerged as the most effective intervention
+              for achieving <span class="text-primary fw-semibold">substantial and sustainable weight loss</span> while
               improving obesity-related comorbidities and prolonging life
-              expectancy. Its positive effects on diabetes mellitus type II
-              (T2D), arterial hypertension, obstructive sleep apnea and
-              hyperlipidemia have been described by multiple studies.
+              expectancy. Its positive effects on <strong>diabetes mellitus type II (T2D)</strong>, 
+              <em>arterial hypertension</em>, <em>obstructive sleep apnea</em> and
+              <em>hyperlipidemia</em> have been described by multiple studies.
             </p>
-            <p>
+            <p class="lh-lg">
               Despite extensive preoperative assessment and prior attempts to
-              develop prediction models6, individual outcomes after bariatric
-              surgery, particularly long-term BMI and T2D trajectories, remain
-              difficult to predict.
+              develop prediction models, <strong class="text-warning">individual outcomes after bariatric surgery</strong>, 
+              particularly <em>long-term BMI and T2D trajectories</em>, remain
+              <span class="badge bg-danger-subtle text-danger">difficult to predict</span>.
             </p>
-            <p>
-              Identifying preoperative factors that influence and could predict
+            <p class="lh-lg">
+              Identifying <strong class="text-primary">preoperative factors</strong> that influence and could predict
               postoperative BMI trajectory and T2D remission would guide
-              preoperative decision-making, improve patient outcomes and offer
-              realistic expectancy for individualized treatment strategies that
-              remain a key clinical challenge.
+              <span class="text-success fw-semibold">preoperative decision-making</span>, 
+              <strong>improve patient outcomes</strong> and offer
+              realistic expectancy for <em>individualized treatment strategies</em> that
+              remain a <span class="badge bg-warning-subtle text-warning">key clinical challenge</span>.
             </p>
             <p>
               Factors such as age, gender, severity of diabetes (preoperative
@@ -595,418 +849,152 @@
         </div>
       </section>
 
-      <section class="bg-abstract py-4 section-academic">
+
+      <section class="py-3 section-academic-alt">
         <div class="container">
-          <h2 class="h4 text-center mb-4 methods-title">
-            Materials and methods
-          </h2>
-          <div class="col-lg-10 mx-auto methods-card">
-            <div class="methods-text">
-              <p class="methods-subtitle">Research ethics approval</p>
-              <p>
-                This study involved human participants and was approved by the
-                Northwest- and Central Switzerland Ethics Committee EKNZ,
-                Switzerland (BASEC-Nr 2022-00659).
-              </p>
+        <h2 class="h5 text-center mb-3">Results</h2>
+        <div class="col-lg-10 mx-auto">
+          <div class="results-content">
+            <div class="mb-4">
+              <h4 class="h6 fw-bold text-primary mb-2">BMI Regression (best model: Hist Gradient Boosting):</h4>
+              <p class="mb-0 lh-lg">
+              1-year RMSE ≈ 2.9 kg/m² · 5-year RMSE ≈ 3.6 kg/m²
+            </p>
+            </div>
 
-              <p class="methods-subtitle">Data collection</p>
-              <p>
-                Data was collected retrospectively from electronic health
-                records of all patients who underwent bariatric surgery at
-                eleven centers across Europe (eText 1) between January 2012 and
-                December 2023. From Sweden, the data was based on anonymous data
-                from the Scandinavian Obesity Surgery Registry, a national
-                research and quality registry including data from nearly all
-                patients undergoing bariatric surgery nationwide. Data from
-                Germany was prospectively collected from the national quality
-                and research registry (StuDoQ) of the German Society of General
-                and Visceral Surgery (DGAV). From Switzerland, data was
-                prospectively collected in the local anonymized databases of the
-                participating centres. Data from Austria, Poland, Portugal and
-                Turkey was retrospectively collected from the local hospital
-                information systems. Furthermore, this study was completed based
-                on the Transparent Reporting of a Multivariable Prediction Model
-                for Individual Prognosis or Diagnosis (TRIPOD) statement
-                checklist for developing clinical prediction models (eTable 1)
-              </p>
+            <div class="mb-4">
+              <h4 class="h6 fw-bold text-success mb-2">T2D Classification (best model: Random Forest):</h4>
+              <p class="mb-0 lh-lg">
+              Macro F1 ≈ 0.92 (Precision ≈ 0.93, Recall ≈ 0.88)
+            </p>
+          </div>
 
-              <p class="methods-subtitle">Patient data</p>
-              <p>
-                We included adult patients (≥18 years) who underwent primary
-                RYGB or SG and had complete preoperative data and a complete
-                follow-up (FU) for at least one year. Patients with pregnancy
-                during the follow-up period, or preoperative BMI ≤ 30 kg/m² were
-                excluded. A flowchart of the data selection process can be found
-                in the supplementary data (eFigure 1). For the time points 12
-                months, 18 months, two years, three years, four years, and five
-                years the following number of follow-ups were available: 9652,
-                6555, 3129, 1915, 971, and 441.
-              </p>
-              <p>
-                Clinical patient variables (CPVs) extracted for this study
-                included demographic characteristics, comorbidities, and
-                procedural details. Demographic variables included sex (female,
-                male), BMI and age.
-              </p>
-              <p>
-                Additional clinical factors considered included the American
-                Society of Anesthesiologists score (ASA), the Charlson
-                Comorbidity Index (CCI), prior abdominal surgery, hypertension,
-                hyperlipidemia, depression, and antidepressant medications.
-                Diabetes-related data included T2D (preoperative and
-                postoperative), as well as detailed records on antidiabetic
-                medication use (dietary, oral antidiabetics, insulin, no
-                therapy, Glucagon-like peptide-1 analogs (GLP-1)). Furthermore,
-                data on obstructive sleep apnea syndrome (OSAS), both pre- and
-                postoperatively, was included.
-              </p>
+            <div class="mb-4">
+              <h4 class="h6 fw-bold text-info mb-2">Cross-clinic validation:</h4>
+              <p class="mb-0 lh-lg">
+                Performance remained stable across centers (RMSE in 2.7 – 4.0 range)
+            </p>
+          </div>
 
-              <p class="methods-subtitle">Exclusion criteria</p>
-              <p>
-                Patients with incomplete data or follow-up, pregnancy during the
-                follow-up period, or preoperative BMI ≤ 30 kg/m². Additionally,
-                patients with more than 25% missing data got excluded.
-              </p>
+            <div class="mb-4">
+              <p class="lh-lg fw-medium">
+                Predicted BMI trajectories closely match observed curves for both RYGB and SG, capturing the rapid early weight loss and later plateau phases.
+            </p>
+          </div>
 
-              <p class="methods-subtitle">Data preparation</p>
-              <p>
-                Initially, an analysis was conducted to determine the
-                completeness of the patient data. Variables with >50% missing
-                values were excluded using the Delphi methodology. We defined
-                the input variables as the above listed CPVs and the
-                preoperative BMI value, while the output variables were the
-                postoperative BMI values. However, this initial configuration
-                will be examined in detail as it may change depending on the
-                different methodologies used in this project.
+            <div class="mb-0">
+              <p class="lh-lg fw-medium">
+                T2D remission probabilities evolve in agreement with clinical expectations, peaking at ~12–24 months.
               </p>
-              <p>
-                After this initial data processing, the following preprocessing
-                activities were performed to prepare the database further:
-              </p>
-              <ul class="methods-list">
-                <li>
-                  <strong>Outlier identification:</strong> Graphical analysis of
-                  box plots for numerical variables was conducted using Tukey’s
-                  method to identify outliers [21].
-                </li>
-                <li>
-                  <strong>Scaling of continuous variables:</strong> Variables
-                  were normalized to be in a range between 0 and 1 to reduce
-                  bias caused by different magnitudes.
-                </li>
-                <li>
-                  <strong>Encoding categorical variables:</strong>
-                  One-Hot-Encoding was employed to vectorize categorical
-                  variables to incorporate their impact during training.
-                </li>
-                <li>
-                  <strong>Iterative imputation:</strong> Missing feature values
-                  were imputed with scikit-learn’s Iterative Imputer [22],
-                  iteratively modeling each feature using the others until
-                  convergence, improving completeness for ML models.
-                </li>
-              </ul>
-              <p>
-                These preprocessing steps aimed to ensure data quality and
-                enhance compatibility with the modeling techniques employed.
-              </p>
-
-              <p class="methods-subtitle">Scenarios built</p>
-              <p>
-                Two scenarios using different CPVs were created. The first
-                scenario, called Preoperative (Pre) and the second one, called
-                Postoperative (Post) used the same CPVs as the Preoperative but
-                with addition of new CPVs. Table 1 shows the feature information
-                and if they are used in Pre and Post scenarios. In addition to
-                the CPVs of each scenario, the input information also contains
-                the preoperative BMI. The target variables to be predicted are
-                BMI at: 6 months, 12 months, 18 months, 2 years, 3 years, 4
-                years, and 5 years after surgery.
-              </p>
-
-              <p class="methods-subtitle">Tasks for each scenario</p>
-              <p>
-                To predict future BMI values, we consider three related tasks,
-                accounting for missing labels in the training data.
-              </p>
-              <p>
-                <strong>Task A.</strong> Each patient with consecutive BMI
-                values is considered. Given BMI(t) at time t, predict BMI(t+1).
-              </p>
-              <p>
-                <strong>Task B.</strong> All patients with at least two reported
-                postoperative BMI values are considered. Given BMI(t) at time t,
-                predict BMI(t+Δt) for variable Δt.
-              </p>
-              <p>
-                <strong>Task C.</strong> Input is CPVs and preoperative BMI.
-                Output is all postoperative BMI values from 6 months to 5 years
-                (multi-output prediction).
+            </div>
+            
+            <div class="mb-0 mt-4">
+              <p class="lh-lg">
+                <strong>I did not understood about this:</strong><br>
+                <span style="color: red;">(Insert sample trajectory plots, error histograms, feature importance rankings, classification confusion matrices)</span>
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="container py-4 section-academic-alt">
-        <h2 class="h5 text-center mb-3">Results</h2>
-        <div class="col-lg-10 mx-auto">
-          <p>
-            The dataset used in this study comprised longitudinal clinical
-            records from multiple bariatric centers. Of the 11,457 patients
-            initially identified, 1,242 were excluded due to insufficient
-            follow-up or false values, and an additional 563 records were
-            excluded due to over 20% missing data. This resulted in a final
-            study cohort of 9,652 patients with complete baseline and follow-up
-            information (eFigure 1).
-          </p>
-          <p>
-            For Task B, the best model for both scenarios were also Random
-            Forest (Fig. 1B) by using the hyperparameters shown in Table 3. The
-            feature importance analysis in Figure 1B shows BMI(t), the
-            preoperative BMI value, Dt, t, and the age of the patient were the
-            most relevant features to predict BMI(t1Dt).
-          </p>
-          <div class="mb-3">
-            <img
-              src="./assets/images/efigure_1.png"
-              alt="Figure 1A results visualization"
-              class="img-fluid w-100 mb-3 shadow-sm"
-            />
-            <p class="small text-secondary">
-              <strong>eFigure 1: Patient Flowchart:</strong> The study screened
-              a total of 11457 patients from 11 international centers. These
-              centers provided retrospective data for adult patients undergoing
-              bariatric surgery between January 1, 2020, and December 31, 2023.
-              Of the 11457 patients identified, 1015 records were excluded due
-              to missing follow-up data. This resulted in 10442 records of which
-              227 had to be excluded due to values. This resulted in 10215
-              entries being entered into the REDCap database for further
-              analysis. Additionally, 563 records were excluded because they
-              contained a high percentage of missing data. After these
-              exclusions, a total of 9652 patient records were included in the
-              final analysis. The final cohort consisted of patients who met all
-              eligibility criteria and had complete data on the key variables
-              necessary for the study's primary and secondary outcomes.
-            </p>
-          </div>
-          <div class="mb-3">
-            <p>
-              <strong
-                >eFigure 2: Calibration curve of the classification
-                task.</strong
-              >
-            </p>
-            <img
-              src="./assets/images/efigure_2.png"
-              alt="Figure 1A results visualization"
-              class="img-fluid w-100 mb-3 shadow-sm"
-            />
-            <p class="small text-secondary">
-              <i
-                >*This figure illustrates the calibration curve of the
-                classification model predicting diabetes remission. The x-axis
-                represents the predicted probability of remission, while the
-                y-axis shows the actual observed proportion of patients
-                achieving remission. Ideally, a perfectly calibrated model would
-                follow the diagonal reference line, indicating that predicted
-                probabilities correspond directly to observed outcomes. In this
-                figure, the blue line represents the model's calibration
-                performance. The curve shows that the model tends to slightly
-                overestimate the probability of remission in the lower
-                prediction range, while predictions in the higher probability
-                range align more closely with actual outcomes. Overall, the
-                model demonstrates reasonable calibration, particularly at
-                higher predicted probabilities, indicating that its probability
-                estimates are generally reliable for clinical interpretation.</i
-              >
-            </p>
-          </div>
-          <div class="mb-3">
-            <p>
-              <strong
-                >eFigure 2: Calibration curve of the classification
-                task.</strong
-              >
-            </p>
-            <img
-              src="./assets/images/efigure_3.png"
-              alt="Figure 1A results visualization"
-              class="img-fluid w-100 mb-3 shadow-sm"
-            />
-            <p class="small text-secondary">
-              <i
-                >*This figure shows the predicted diabetes remission probability
-                as a function of age for the three bariatric surgery types
-                (RYGB, LSG). Lines with shaded confidence bands represent the
-                predicted remission probability across different age groups,
-                with 95% confidence intervals. Younger patients (aged 20–40
-                years) show higher predicted remission probabilities, while
-                older patients (above 60–70 years) have markedly lower chances
-                of achieving diabetes remission, independent of surgery type.
-                RYGB demonstrates the highest remission probabilities across all
-                age groups, followed by LSG. This figure illustrates the inverse
-                relationship between age and metabolic improvement, aligning
-                with clinical observations that younger patients benefit more
-                from bariatric surgery in terms of diabetes resolution.</i
-              >
-            </p>
-            <p class="small text-secondary">
-              <i>LSG: Laparoscopic Sleeve Gastrectomy</i>
-            </p>
-            <p class="small text-secondary">
-              <i>*RYGB Roux-en-Y Gastric Bypass</i>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="container py-4 section-academic">
-        <h2 class="h5 text-center mb-3">Web-based application</h2>
-        <div class="col-lg-10 mx-auto">
-          <p>
-            Following model development, a free-to-use web-based application was
-            deployed to facilitate real-world clinical use in individual cases.
-          </p>
-          <div class="mb-3">
-            <img
-              src="./assets/images/bmi_and_dm_prediction_app.png"
-              alt="Web-based application interface for postoperative BMI prediction"
-              class="img-fluid w-100 shadow-sm"
-            />
-          </div>
-          <p class="mb-1">
-            The application can be accessed via the following URL:
-          </p>
-          <p>
+      <section class="py-3 section-academic">
+        <div class="container">
+          <h2 class="h5 text-center mb-3">Web Application</h2>
+          <div class="col-lg-10 mx-auto text-center">
+          <div class="mb-4">
             <a
               href="https://diabetesmellitus.streamlit.app/"
               target="_blank"
-              class="text-decoration-none"
+              class="btn btn-primary btn-lg px-3 py-2 text-decoration-none"
+              style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3); transition: all 0.3s ease;"
+              onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0, 123, 255, 0.4)'"
+              onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0, 123, 255, 0.3)'"
             >
-              https://diabetesmellitus.streamlit.app/
+              <i class="fas fa-external-link-alt me-2"></i>
+              Launch Predict-IO Web App
             </a>
-          </p>
-          <p>
-            Figure 2 shows the results of the different tasks for a patient from
-            the test set. These results were computed recursively for Tasks A
-            and B.
+          </div>
+          <p class="lh-lg fw-medium">
+            Through the interface, users can input baseline and early postoperative values and instantly visualize predicted BMI curves and remission chances over 5 years.
           </p>
         </div>
       </section>
 
-      <section class="container py-4 section-academic-alt">
+      <section class="py-3 section-academic-alt">
+        <div class="container">
         <h2 class="h5 text-center mb-3">Conclusion</h2>
         <div class="col-lg-10 mx-auto">
-          <p>
-            In summary, we developed and validated a scalable and clinically
-            applicable machine learning model to predict postoperative BMI
-            trajectories and T2D remission after bariatric surgery. The model
-            demonstrated high accuracy across multiple validation cohorts and
-            was implemented in a user-friendly web application to support
-            real-time, patient-specific decision-making. By integrating dynamic
-            BMI evolution with preoperative factors, this tool enables more
-            personalized treatment strategies, early identification of at-risk
-            patients, and ultimately improved long-term outcomes. These findings
-            highlight the potential of artificial intelligence to enhance
-            precision in obesity medicine and optimize the results of bariatric
-            surgery.
+          <p class="lh-lg fw-medium">
+            In summary, we developed and validated a <strong class="text-primary">scalable and clinically applicable machine learning model</strong> 
+            to predict <em>postoperative BMI trajectories</em> and <strong>T2D remission</strong> after bariatric surgery. 
+            The model demonstrated <span class="badge bg-success-subtle text-success">high accuracy across multiple validation cohorts</span> and
+            was implemented in a <span class="text-warning fw-semibold">user-friendly web application</span> to support
+            <strong class="text-info">real-time, patient-specific decision-making</strong>. 
+            By integrating <em>dynamic BMI evolution</em> with preoperative factors, this tool enables more
+            <span class="text-success fw-semibold">personalized treatment strategies</span>, 
+            <strong>early identification of at-risk patients</strong>, and ultimately 
+            <span class="badge bg-primary-subtle text-primary">improved long-term outcomes</span>. 
+            These findings highlight the potential of <strong class="text-primary">artificial intelligence</strong> to enhance
+            precision in <em>obesity medicine</em> and optimize the results of bariatric surgery.
           </p>
         </div>
-      </section>
-
-      <section class="container py-4">
-        <h3 class="h6 mb-2 col-lg-10 mx-auto">Data availability statement</h3>
-        <div class="col-lg-10 mx-auto">
-          <p class="mb-0">
-            The data sets used and/or analyzed during the current study are
-            available from the corresponding author on reasonable request.
-          </p>
-        </div>
-      </section>
-
-      <section class="container py-3 section-academic">
-        <h3 class="h6 mb-2 col-lg-10 mx-auto">Code availability statement</h3>
-        <div class="col-lg-10 mx-auto">
-          <p class="mb-0">
-            The code used can be made available from the corresponding author on
-            reasonable request.
-          </p>
-        </div>
-      </section>
-
-      <section class="container py-3 section-academic-alt">
-        <h3 class="h6 mb-2 col-lg-10 mx-auto">Disclosure</h3>
-        <div class="col-lg-10 mx-auto">
-          <p class="mb-0">
-            The authors have no commercial associations that might be a conflict
-            of interest in relation to this article.
-          </p>
-        </div>
-      </section>
-
-      <section class="container py-4 section-academic">
-        <h2 class="h5 mb-3 col-lg-10 mx-auto">References</h2>
-        <div class="col-lg-10 mx-auto">
-          <ol class="small text-secondary ps-3">
-            <li class="mb-2">
-              <a href="#" target="_blank" class="text-decoration-none">
-                Afshin A, Forouzanfar MH, Reitsma MB, et al. Health effects of
-                overweight and obesity in 195 countries over 25 years. N Engl J
-                Med 2017; 377: 13–27
-              </a>
-            </li>
-            <li class="mb-2">
-              <a href="#" target="_blank" class="text-decoration-none">
-                Ng M et al. Global, regional, and national prevalence of
-                overweight and obesity in children and adults during 1980–2013:
-                a systematic analysis for the Global Burden of Disease Study
-                2013, Lancet 2014;384:766-81.
-              </a>
-            </li>
-            <li class="mb-2">
-              <a href="#" target="_blank" class="text-decoration-none">
-                Prospective Studies Collaboration. Body-mass index and
-                cause-specific mortality in 900 000 adults: collaborative
-                analyses of 57 prospective studies. Lancet. 2009;373:1083-96.
-              </a>
-            </li>
-            <li class="mb-2">
-              <a href="#" target="_blank" class="text-decoration-none">
-                Sjostrom L et al. Lifestyle, diabetes, and cardiovascular risk
-                factors 10 years after bariatric surgery. N Engl J Med
-                2004;351:2683-93.
-              </a>
-            </li>
-            <li class="mb-2">
-              <a href="#" target="_blank" class="text-decoration-none">
-                Mingrone G, Panunzi S, De Gaetano A, Guidone C, Iaconelli A,
-                Leccesi L, Nanni G, Pomp A, Castagneto M, Ghirlanda G, Rubino F.
-                Bariatric surgery versus conventional medical therapy for type 2
-                diabetes. N Engl J Med. 2012 Apr 26;366(17):1577-85.
-              </a>
-            </li>
-          </ol>
-        </div>
-      </section>
     </div>
 
     <footer class="footer">
       <div class="container">
-        <p>&copy; Vincent Ochs</p>
+        <p style="color: #f5f5dc;">&copy; Vincent Ochs</p>
       </div>
     </footer>
 
+    <!-- Polyfills for older browsers -->
+    <script>
+      // CSS Custom Properties polyfill for older browsers
+      if (!window.CSS || !window.CSS.supports || !window.CSS.supports('color', 'var(--test)')) {
+        // Add fallback classes for browsers that don't support CSS custom properties
+        document.documentElement.className += ' no-css-vars';
+      }
+      
+      // Flexbox polyfill check
+      if (!window.CSS || !window.CSS.supports || !window.CSS.supports('display', 'flex')) {
+        document.documentElement.className += ' no-flexbox';
+      }
+    </script>
+    
+    <!-- Bootstrap JS with fallback -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./assets/js/bootstrap.bundle.min.js"></script>
     <script>
-      // Initialize Bootstrap tooltips
+      // Initialize Bootstrap tooltips with browser compatibility
       var tooltipTriggerList = [].slice.call(
         document.querySelectorAll('[data-bs-toggle="tooltip"]')
       );
       var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
       });
+      
+      // Fallback for browsers that don't support modern JavaScript features
+      if (!Array.prototype.map) {
+        Array.prototype.map = function(callback) {
+          var result = [];
+          for (var i = 0; i < this.length; i++) {
+            result.push(callback(this[i], i, this));
+          }
+          return result;
+        };
+      }
+      
+      if (!Array.prototype.slice) {
+        Array.prototype.slice = function(start, end) {
+          var result = [];
+          var startIdx = start || 0;
+          var endIdx = end || this.length;
+          for (var i = startIdx; i < endIdx; i++) {
+            result.push(this[i]);
+          }
+          return result;
+        };
+      }
     </script>
   </body>
 </html>
